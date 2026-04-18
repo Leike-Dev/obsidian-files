@@ -1,0 +1,124 @@
+/* PDF Harmonizer — Harmonização visual de PDFs no Obsidian
+   Remove bordas, sombras e fundo branco do pdf.js (Mozilla).
+   Técnica: multiply (light) / invert+screen (dark) no canvas. */
+
+
+/* ── VARIÁVEIS ─────────────────────────────────────────────── */
+
+body {
+    --pdf-bg: color-mix(in srgb, var(--background-primary) 90%, #D5B893);
+}
+
+
+/* ── RESET pdf.js ──────────────────────────────────────────── */
+
+.workspace-leaf-content[data-type="pdf"] .pdf-viewer-container {
+    --page-border: none !important;
+    --page-shadow: none !important;
+    --spread-shadow: none !important;
+    --page-margin: 0 auto !important;
+    --shadow: none !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .pdf-container,
+.workspace-leaf-content[data-type="pdf"] .pdf-content-container,
+.workspace-leaf-content[data-type="pdf"] .pdfViewer {
+    background: transparent !important;
+}
+
+
+/* ── FUNDOS ────────────────────────────────────────────────── */
+
+.workspace-leaf-content[data-type="pdf"] .pdf-viewer-container {
+    background: var(--pdf-bg) !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page {
+    background: var(--pdf-bg) !important;
+    border: 0 !important;
+    border-width: 0 !important;
+    border-image: none !important;
+    border-image-width: 0 !important;
+    border-image-source: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    margin-bottom: 24px !important;
+    overflow: hidden !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page::before,
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* ── LIMPEZA INTERNA ───────────────────────────────────────── */
+
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page .canvasWrapper {
+    background: transparent !important;
+    border: 0 !important;
+    border-image: none !important;
+    box-shadow: none !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page canvas {
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .pdfViewer .page > div {
+    border-image: none !important;
+    border-image-source: none !important;
+}
+
+
+/* ── THUMBNAILS ────────────────────────────────────────────── */
+
+.workspace-leaf-content[data-type="pdf"] .thumbnail {
+    background-color: var(--pdf-bg) !important;
+    background-clip: content-box !important;
+    border-radius: 0px !important;
+}
+
+.workspace-leaf-content[data-type="pdf"] .thumbnailImage {
+    border-radius: 0px !important;
+}
+
+
+/* ── LIGHT MODE ────────────────────────────────────────────── */
+
+.theme-light .workspace-leaf-content[data-type="pdf"] .pdfViewer .page canvas {
+    mix-blend-mode: multiply;
+}
+
+.theme-light .workspace-leaf-content[data-type="pdf"] .thumbnailImage {
+    mix-blend-mode: multiply;
+}
+
+.theme-light .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .textLayer,
+.theme-light .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .annotationLayer,
+.theme-light .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .annotationEditorLayer {
+    background: transparent !important;
+}
+
+
+/* ── DARK MODE ─────────────────────────────────────────────── */
+
+.theme-dark .workspace-leaf-content[data-type="pdf"] .pdfViewer .page canvas {
+    filter: invert(100%) hue-rotate(180deg);
+    mix-blend-mode: screen;
+}
+
+.theme-dark .workspace-leaf-content[data-type="pdf"] .thumbnailImage {
+    filter: invert(100%) hue-rotate(180deg);
+    mix-blend-mode: screen;
+}
+
+.theme-dark .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .textLayer,
+.theme-dark .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .annotationLayer,
+.theme-dark .workspace-leaf-content[data-type="pdf"] .pdfViewer .page .annotationEditorLayer {
+    filter: invert(100%) hue-rotate(180deg);
+    background: transparent !important;
+}
